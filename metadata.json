@@ -1,0 +1,6 @@
+{
+  "name": "AwakeIQ",
+  "description": "Smart Challenge Alarm with bilingual Arabic/English support, AI-generated trivia and logic puzzles, math and typing challenges, locked ringing screen, and limited 30-second emergency bypass.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
