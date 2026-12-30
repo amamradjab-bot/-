@@ -23,8 +23,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Alarm
+import androidx.compose.material.icons.filled.Calculate
 import androidx.compose.material.icons.filled.Science
 import androidx.compose.material.icons.outlined.Alarm
+import androidx.compose.material.icons.outlined.Calculate
 import androidx.compose.material.icons.outlined.Science
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
@@ -58,6 +60,7 @@ import com.example.ui.AlarmViewModel
 import com.example.ui.screens.AlarmEditorScreen
 import com.example.ui.screens.AlarmHubScreen
 import com.example.ui.screens.ChallengeLabScreen
+import com.example.ui.screens.CalculatorScreen
 import com.example.ui.theme.AwakeIQTheme
 import com.example.ui.theme.IndigoMutedText
 import com.example.ui.theme.MidnightBg
@@ -68,7 +71,8 @@ import com.example.ui.theme.SunriseContainer
 
 private enum class MainTab {
     ALARMS,
-    LAB
+    LAB,
+    CALCULATOR
 }
 
 class MainActivity : ComponentActivity() {
@@ -238,6 +242,25 @@ private fun AwakeIQApp(viewModel: AlarmViewModel) {
                             unselectedTextColor = IndigoMutedText
                         )
                     )
+                    NavigationBarItem(
+                        selected = currentTab == MainTab.CALCULATOR,
+                        onClick = { currentTab = MainTab.CALCULATOR },
+                        modifier = Modifier.testTag("nav_tab_calculator"),
+                        icon = {
+                            Icon(
+                                imageVector = if (currentTab == MainTab.CALCULATOR) Icons.Filled.Calculate else Icons.Outlined.Calculate,
+                                contentDescription = strings.navCalculator
+                            )
+                        },
+                        label = { Text(text = strings.navCalculator) },
+                        colors = NavigationBarItemDefaults.colors(
+                            selectedIconColor = SunriseAmber,
+                            selectedTextColor = SunriseAmber,
+                            indicatorColor = SunriseContainer,
+                            unselectedIconColor = IndigoMutedText,
+                            unselectedTextColor = IndigoMutedText
+                        )
+                    )
                 }
             }
         ) { innerPadding ->
@@ -290,6 +313,7 @@ private fun AwakeIQApp(viewModel: AlarmViewModel) {
                         onSetLanguage = viewModel::setLanguage,
                         onSetGradualVolume = viewModel::setGradualVolumeDefault
                     )
+                    MainTab.CALCULATOR -> CalculatorScreen()
                 }
             }
         }
